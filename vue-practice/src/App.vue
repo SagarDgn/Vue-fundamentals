@@ -1,10 +1,23 @@
 <script setup>
-import {onMounted, ref} from "vue";
+import {onMounted, reactive, ref} from "vue";
+import Childcomp from "./components/Childcomp.vue";
+import Child from "./components/Child.vue";
 
     const name= ref("Sagar Dhugana");
     const status=ref("active");
     const tasks= ref(['Task one', "TAsk two", "Task three"]);
     const newTask = ref('');
+    const greeting= ref("Hello vite users");
+
+    // const counter= reactive({
+    //   count:0
+    // }) 
+
+    const count= ref(0);
+  
+    const countButton =()=>{
+      count.value++
+    }
 
     const toggleStatus= ()=>{
       if(status.value ==="active"){
@@ -42,7 +55,9 @@ import {onMounted, ref} from "vue";
 
 
 <template>
-
+  <Child>Hello</Child>
+<Childcomp :msg="greeting"></Childcomp>
+<button @click="countButton">Count me {{ count }}</button>
   <h1>{{name}}</h1>
   <p v-if="status.value=== 'active'">{{ name}} is active</p>
   <p v-else-if="status.value === 'pending'">{{ name }} is pending</p>
